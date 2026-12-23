@@ -59,17 +59,19 @@ AI 가 작업 폴더의 파일로 처음부터 디지타이징할 때는 "open_l
 ```bash
 npm install -g sutudio-agent@latest   # 업데이트(다시 등록할 필요 없음)
 sutudio-agent --version
+sutudio-agent doctor                  # 등록 검사(고치려면 --fix)
 sutudio-agent uninstall claude        # 또는 codex
 npm uninstall -g sutudio-agent
 ```
 
-Node.js 버전을 바꿨다면(nvm·fnm 등) 다시 `npm install -g sutudio-agent` 와 `sutudio-agent install …` 을 합니다. 등록에 Node 경로가 들어가기 때문입니다.
+Node.js 버전을 바꿨거나(nvm·fnm·Homebrew 등) 다시 깔았다면 `npm install -g sutudio-agent@latest` 다음 `sutudio-agent doctor --fix` 를 합니다. 등록에 Node 와 패키지의 경로가 들어가서, 그 경로가 바뀌면 앱이 su:tudio 를 띄우지 못합니다.
 
 Claude 데스크톱 앱은 새 `sutudio.mcpb` 를 받아 다시 설치합니다.
 
 ## 안 될 때
 
-- **AI 가 sutudio 도구를 모른다**: 새 대화를 열었는지, Claude 데스크톱이면 확장 스위치가 켜져 있고 작업 폴더가 있는 폴더인지 확인합니다.
+- **AI 가 sutudio 도구를 모른다**: 새 대화를 열었는지, Claude 데스크톱이면 확장 스위치가 켜져 있고 작업 폴더가 있는 폴더인지 확인합니다. Claude Code·Codex 는 터미널에서 `sutudio-agent doctor` 를 실행합니다. 등록이 가리키는 Node·패키지·작업 폴더가 있는지 보고 서버를 실제로 띄워 봅니다. 문제가 나오면 `sutudio-agent doctor --fix` 가 같은 작업 폴더로 다시 등록하고, 앱을 완전히 껐다 켜면 됩니다.
+- **AI 가 도구 대신 서버를 직접 띄워 연결한다**: 도구가 없는 AI 가 셸로 우회한 것입니다. 처음엔 안 되다가 되거나, 다음 요청에서 끊기거나, 남은 프로세스가 탭을 붙잡아 다른 AI 가 못 붙습니다. 에디터에서 'AI 연결됨'을 눌러 끊고, 위처럼 `sutudio-agent doctor --fix` 로 등록을 고친 뒤 새 대화에서 다시 연결합니다.
 - **연결 코드를 붙였는데 연결되지 않는다**: AI 앱과 브라우저가 같은 컴퓨터인지, 브라우저의 로컬 네트워크 접근을 허용했는지 확인합니다. Safari·Brave 에서 막히면 Chrome 에서 시도합니다.
 - 문의: [Issues](https://github.com/chiwon/sutudio-agent/issues)
 
